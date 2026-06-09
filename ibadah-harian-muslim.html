@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nur Ilmu — Media Pembelajaran Ibadah Harian Muslim</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --hijau: #1A6B4A;
+    --hijau-muda: #2E8B67;
+    --hijau-gelap: #0F4A32;
+    --emas: #C9A227;
+    --emas-terang: #E8C158;
+    --krem: #F9F3E8;
+    --krem-gelap: #EDE4D0;
+    --putih: #FFFFFF;
+    --hitam: #1C1C1E;
+    --abu: #6B7280;
+    --abu-muda: #F3F4F6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--krem);
+    color: var(--hitam);
+    overflow-x: hidden;
+  }
+
+  /* ===== NAVIGASI ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(26, 107, 74, 0.97);
+    backdrop-filter: blur(12px);
+    padding: 0 2rem;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    color: var(--emas); font-family: 'Amiri', serif; font-size: 1.4rem; font-weight: 700;
+    text-decoration: none;
+  }
+
+  .nav-logo span {
+    color: var(--putih); font-size: 0.75rem; font-weight: 400; font-family: 'Inter', sans-serif;
+    display: block; letter-spacing: 0.15em; text-transform: uppercase; margin-top: 1px;
+  }
+
+  .nav-links {
+    display: flex; gap: 0.25rem; list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none; font-size: 0.85rem; font-weight: 500;
+    padding: 0.4rem 0.85rem; border-radius: 20px;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links a:hover, .nav-links a.active {
+    background: rgba(201,162,39,0.25);
+    color: var(--emas-terang);
+  }
+
+  .nav-progress {
+    position: fixed; top: 64px; left: 0; right: 0; z-index: 999;
+    height: 3px; background: rgba(255,255,255,0.1);
+  }
+
+  .nav-progress-bar {
+    height: 100%; background: linear-gradient(90deg, var(--emas), var(--emas-terang));
+    width: 20%; transition: width 0.4s ease;
+  }
+
+  /* ===== ORNAMEN ISLAMI SVG ===== */
+  .islamic-ornament {
+    position: absolute; opacity: 0.07; pointer-events: none;
+  }
+
+  /* ===== LAYER 1: BERANDA ===== */
+  #layer-1 {
+    min-height: 100vh; padding-top: 64px;
+    background: linear-gradient(160deg, var(--hijau-gelap) 0%, var(--hijau) 50%, #1E7A55 100%);
+    display: flex; flex-direction: column;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-ornament {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 600px; height: 600px; opacity: 0.04;
+  }
+
+  .hero-content {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 3rem 2rem;
+    position: relative; z-index: 2;
+  }
+
+  .basmallah {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    color: var(--emas);
+    margin-bottom: 1.5rem;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    line-height: 1.4;
+  }
+
+  .hero-title {
+    font-family: 'Amiri', serif;
+    font-size: clamp(2rem, 5vw, 3.8rem);
+    color: var(--putih);
+    line-height: 1.2; margin-bottom: 1rem;
+    font-weight: 700;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: rgba(255,255,255,0.75);
+    max-width: 520px; line-height: 1.7; margin-bottom: 2.5rem;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-bottom: 3rem;
+  }
+
+  .btn-primary {
+    background: var(--emas); color: var(--hitam);
+    padding: 0.8rem 2rem; border-radius: 30px; border: none;
+    font-weight: 600; font-size: 0.9rem; cursor: pointer;
+    text-decoration: none; display: inline-block;
+    transition: all 0.25s; letter-spacing: 0.03em;
+    box-shadow: 0 4px 20px rgba(201,162,39,0.4);
+  }
+
+  .btn-primary:hover {
+    background: var(--emas-terang); transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(201,162,39,0.5);
+  }
+
+  .btn-outline {
+    background: transparent; color: var(--putih);
+    padding: 0.8rem 2rem; border-radius: 30px;
+    border: 1.5px solid rgba(255,255,255,0.4);
+    font-weight: 500; font-size: 0.9rem; cursor: pointer;
+    text-decoration: none; display: inline-block;
+    transition: all 0.25s;
+  }
+
+  .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.7); }
+
+  .layer-cards {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem; max-width: 900px; width: 100%; margin: 0 auto;
+  }
+
+  .layer-card {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px; padding: 1.25rem 1rem; text-align: center;
+    text-decoration: none; color: var(--putih);
+    transition: all 0.3s; cursor: pointer;
+    backdrop-filter: blur(8px);
+  }
+
+  .layer-card:hover {
+    background: rgba(255,255,255,0.14); transform: translateY(-4px);
+    border-color: var(--emas); box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  }
+
+  .layer-card .icon { font-size: 2rem; margin-bottom: 0.5rem; display: block; }
+  .layer-card .label { font-size: 0.82rem; font-weight: 500; opacity: 0.9; }
+  .layer-card .num { font-size: 0.65rem; opacity: 0.5; margin-bottom: 0.25rem; letter-spacing: 0.1em; display: block; text-transform: uppercase; }
+
+  .hero-bottom {
+    background: rgba(0,0,0,0.2); padding: 1.25rem 2rem;
+    display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+  }
+
+  .stat-item { text-align: center; }
+  .stat-item .num { font-size: 1.6rem; font-weight: 700; color: var(--emas); font-family: 'Amiri', serif; }
+  .stat-item .lbl { font-size: 0.75rem; color: rgba(255,255,255,0.6); letter-spacing: 0.05em; text-transform: uppercase; }
+
+  /* ===== LAYER 2: SHALAT ===== */
+  #layer-2 {
+    min-height: 100vh; padding: 5rem 2rem;
+    background: var(--putih); position: relative;
+  }
+
+  .layer-header {
+    text-align: center; margin-bottom: 3rem;
+  }
+
+  .layer-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(26,107,74,0.08); color: var(--hijau);
+    padding: 0.35rem 1rem; border-radius: 20px; margin-bottom: 1rem;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    border: 1px solid rgba(26,107,74,0.15);
+  }
+
+  .layer-title {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--hijau-gelap); line-height: 1.2; margin-bottom: 0.75rem;
+  }
+
+  .layer-title .arabic {
+    display: block; font-size: 1.3em; color: var(--emas); margin-bottom: 0.25rem;
+  }
+
+  .layer-desc {
+    color: var(--abu); max-width: 560px; margin: 0 auto;
+    line-height: 1.7; font-size: 0.95rem;
+  }
+
+  .shalat-waktu {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem; max-width: 800px; margin: 0 auto 3rem;
+  }
+
+  .waktu-card {
+    background: linear-gradient(145deg, var(--hijau), var(--hijau-muda));
+    border-radius: 16px; padding: 1.5rem 1rem; text-align: center;
+    color: var(--putih); position: relative; overflow: hidden;
+    box-shadow: 0 4px 20px rgba(26,107,74,0.25);
+  }
+
+  .waktu-card::before {
+    content: ''; position: absolute; top: -20px; right: -20px;
+    width: 80px; height: 80px; border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+  }
+
+  .waktu-card .waktu-nama { font-weight: 700; font-size: 1rem; margin-bottom: 0.25rem; }
+  .waktu-card .waktu-arab { font-family: 'Amiri', serif; font-size: 1.1rem; color: var(--emas-terang); margin-bottom: 0.5rem; }
+  .waktu-card .waktu-rakaat { font-size: 0.75rem; opacity: 0.75; }
+  .waktu-card .waktu-jam { font-size: 0.7rem; background: rgba(0,0,0,0.2); padding: 0.2rem 0.6rem; border-radius: 10px; margin-top: 0.5rem; display: inline-block; }
+
+  .shalat-accordion { max-width: 800px; margin: 0 auto; }
+
+  .accordion-item {
+    border: 1px solid var(--krem-gelap); border-radius: 12px; margin-bottom: 0.75rem;
+    overflow: hidden;
+  }
+
+  .accordion-header {
+    background: var(--krem); padding: 1rem 1.25rem;
+    display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer; transition: background 0.2s; user-select: none;
+  }
+
+  .accordion-header:hover { background: var(--krem-gelap); }
+
+  .accordion-header .title {
+    font-weight: 600; font-size: 0.95rem; color: var(--hijau-gelap);
+  }
+
+  .accordion-header .step { font-size: 0.75rem; color: var(--abu); }
+
+  .accordion-header .chevron { transition: transform 0.3s; font-size: 0.8rem; color: var(--abu); }
+  .accordion-item.open .chevron { transform: rotate(180deg); }
+
+  .accordion-body {
+    max-height: 0; overflow: hidden; transition: max-height 0.4s ease;
+    background: var(--putih);
+  }
+
+  .accordion-item.open .accordion-body { max-height: 500px; }
+
+  .accordion-inner { padding: 1.25rem; }
+
+  .niat-box {
+    background: linear-gradient(135deg, #f0f9f4, #e8f5ee);
+    border-left: 4px solid var(--hijau); border-radius: 8px;
+    padding: 1rem 1.25rem; margin-bottom: 1rem;
+  }
+
+  .niat-arab { font-family: 'Amiri', serif; font-size: 1.4rem; color: var(--hijau-gelap); line-height: 1.8; direction: rtl; margin-bottom: 0.5rem; }
+  .niat-latin { font-style: italic; color: var(--abu); font-size: 0.85rem; margin-bottom: 0.25rem; }
+  .niat-arti { color: var(--hitam); font-size: 0.85rem; }
+
+  .gerakan-list { list-style: none; }
+  .gerakan-list li {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    padding: 0.5rem 0; border-bottom: 1px solid var(--krem-gelap); font-size: 0.88rem;
+  }
+  .gerakan-list li:last-child { border: none; }
+  .gerakan-num {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--hijau); color: var(--putih);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: 700; flex-shrink: 0; margin-top: 1px;
+  }
+
+  /* ===== LAYER 3: AL-QUR'AN ===== */
+  #layer-3 {
+    min-height: 100vh; padding: 5rem 2rem;
+    background: linear-gradient(180deg, var(--krem) 0%, #EAF3EE 100%);
+  }
+
+  .quran-container { max-width: 900px; margin: 0 auto; }
+
+  .surah-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem; margin-bottom: 2.5rem;
+  }
+
+  .surah-card {
+    background: var(--putih); border-radius: 16px; padding: 1.25rem;
+    border: 1px solid rgba(26,107,74,0.1);
+    transition: all 0.3s; cursor: pointer;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+
+  .surah-card:hover {
+    box-shadow: 0 8px 32px rgba(26,107,74,0.15);
+    border-color: var(--hijau-muda); transform: translateY(-3px);
+  }
+
+  .surah-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem; }
+  .surah-num {
+    width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
+    background: var(--hijau); color: var(--putih); border-radius: 50%;
+    font-weight: 700; font-size: 0.85rem; flex-shrink: 0;
+  }
+  .surah-arab { font-family: 'Amiri', serif; font-size: 1.3rem; color: var(--emas); }
+  .surah-nama { font-weight: 600; font-size: 0.95rem; color: var(--hijau-gelap); }
+  .surah-arti { font-size: 0.78rem; color: var(--abu); margin-bottom: 0.5rem; }
+  .surah-info { display: flex; gap: 0.75rem; }
+  .surah-tag {
+    font-size: 0.7rem; padding: 0.2rem 0.6rem; border-radius: 8px;
+    background: rgba(26,107,74,0.08); color: var(--hijau); font-weight: 500;
+  }
+
+  .quran-player {
+    background: linear-gradient(135deg, var(--hijau-gelap), var(--hijau));
+    border-radius: 20px; padding: 2rem; color: var(--putih);
+    max-width: 600px; margin: 0 auto;
+    box-shadow: 0 8px 40px rgba(26,107,74,0.3);
+  }
+
+  .player-ayat {
+    text-align: center; margin-bottom: 1.5rem;
+    font-family: 'Amiri', serif; font-size: 1.8rem; line-height: 2;
+    color: var(--emas); direction: rtl;
+  }
+
+  .player-terjemah {
+    text-align: center; font-size: 0.85rem; color: rgba(255,255,255,0.75);
+    line-height: 1.7; margin-bottom: 1.5rem; font-style: italic;
+  }
+
+  .player-controls {
+    display: flex; align-items: center; justify-content: center; gap: 1.5rem;
+  }
+
+  .player-btn {
+    width: 44px; height: 44px; border-radius: 50%; border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,0.1); color: var(--putih); font-size: 1rem;
+    transition: all 0.2s;
+  }
+
+  .player-btn:hover { background: rgba(255,255,255,0.2); transform: scale(1.1); }
+
+  .player-btn.main {
+    width: 56px; height: 56px; background: var(--emas); color: var(--hitam);
+    font-size: 1.2rem; box-shadow: 0 4px 16px rgba(201,162,39,0.4);
+  }
+
+  .player-btn.main:hover { background: var(--emas-terang); }
+
+  .player-progress { margin-top: 1.5rem; }
+  .progress-bar-bg {
+    height: 4px; background: rgba(255,255,255,0.15); border-radius: 2px;
+    cursor: pointer; margin-bottom: 0.5rem;
+  }
+  .progress-fill {
+    height: 100%; width: 35%; background: var(--emas); border-radius: 2px;
+    transition: width 0.3s;
+  }
+  .progress-time { display: flex; justify-content: space-between; font-size: 0.72rem; opacity: 0.6; }
+
+  /* ===== LAYER 4: DOA HARIAN ===== */
+  #layer-4 {
+    min-height: 100vh; padding: 5rem 2rem;
+    background: var(--putih);
+  }
+
+  .doa-container { max-width: 900px; margin: 0 auto; }
+
+  .doa-kategori {
+    display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center;
+    margin-bottom: 2rem;
+  }
+
+  .kategori-btn {
+    padding: 0.45rem 1.1rem; border-radius: 20px; border: 1.5px solid var(--krem-gelap);
+    background: var(--putih); color: var(--abu); font-size: 0.82rem; font-weight: 500;
+    cursor: pointer; transition: all 0.2s;
+  }
+
+  .kategori-btn:hover, .kategori-btn.active {
+    background: var(--hijau); color: var(--putih); border-color: var(--hijau);
+  }
+
+  .doa-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .doa-card {
+    background: var(--krem); border-radius: 16px; padding: 1.5rem;
+    border: 1px solid rgba(26,107,74,0.1);
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+
+  .doa-card::after {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--hijau), var(--emas));
+  }
+
+  .doa-card:hover { box-shadow: 0 6px 24px rgba(26,107,74,0.12); transform: translateY(-2px); }
+
+  .doa-label {
+    font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--hijau); margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+
+  .doa-arab {
+    font-family: 'Amiri', serif; font-size: 1.25rem; color: var(--hijau-gelap);
+    line-height: 1.9; direction: rtl; text-align: right; margin-bottom: 0.75rem;
+  }
+
+  .doa-latin { font-style: italic; color: var(--abu); font-size: 0.82rem; line-height: 1.6; margin-bottom: 0.5rem; }
+  .doa-arti { font-size: 0.85rem; color: var(--hitam); line-height: 1.6; }
+
+  .doa-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--krem-gelap); }
+  .doa-source { font-size: 0.7rem; color: var(--abu); }
+  .doa-fav { background: none; border: none; cursor: pointer; font-size: 1rem; transition: transform 0.2s; }
+  .doa-fav:hover { transform: scale(1.3); }
+
+  /* ===== LAYER 5: ZIKIR & WIRID ===== */
+  #layer-5 {
+    min-height: 100vh; padding: 5rem 2rem;
+    background: linear-gradient(160deg, var(--hijau-gelap) 0%, #0D3D27 100%);
+    position: relative; overflow: hidden;
+  }
+
+  #layer-5 .layer-title, #layer-5 .layer-eyebrow { color: var(--emas); }
+  #layer-5 .layer-desc { color: rgba(255,255,255,0.65); }
+  #layer-5 .layer-eyebrow { background: rgba(201,162,39,0.15); border-color: rgba(201,162,39,0.3); }
+
+  .zikir-container { max-width: 900px; margin: 0 auto; }
+
+  .tasbih-display {
+    display: flex; flex-direction: column; align-items: center;
+    margin-bottom: 3rem;
+  }
+
+  .tasbih-counter {
+    width: 200px; height: 200px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, rgba(201,162,39,0.3), rgba(26,107,74,0.5));
+    border: 3px solid var(--emas);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    cursor: pointer; transition: all 0.15s; user-select: none;
+    box-shadow: 0 0 40px rgba(201,162,39,0.2), inset 0 0 30px rgba(0,0,0,0.2);
+    position: relative;
+  }
+
+  .tasbih-counter:hover { transform: scale(1.03); box-shadow: 0 0 60px rgba(201,162,39,0.35); }
+  .tasbih-counter:active { transform: scale(0.97); }
+
+  .tasbih-count { font-size: 3.5rem; font-weight: 700; color: var(--emas); line-height: 1; }
+  .tasbih-label { font-size: 0.75rem; color: rgba(255,255,255,0.6); margin-top: 0.25rem; letter-spacing: 0.08em; }
+
+  .tasbih-controls { display: flex; gap: 1rem; margin-top: 1.5rem; align-items: center; }
+
+  .tasbih-reset {
+    padding: 0.6rem 1.5rem; border-radius: 20px; border: 1.5px solid rgba(255,255,255,0.2);
+    background: transparent; color: rgba(255,255,255,0.7); font-size: 0.85rem; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tasbih-reset:hover { background: rgba(255,255,255,0.1); color: var(--putih); }
+
+  .tasbih-target {
+    color: rgba(255,255,255,0.5); font-size: 0.82rem;
+  }
+
+  .zikir-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  .zikir-card {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px; padding: 1.25rem;
+    transition: all 0.3s; cursor: pointer;
+  }
+
+  .zikir-card:hover {
+    background: rgba(255,255,255,0.1); border-color: var(--emas);
+    transform: translateY(-2px);
+  }
+
+  .zikir-arab {
+    font-family: 'Amiri', serif; font-size: 1.4rem; color: var(--emas);
+    direction: rtl; text-align: right; margin-bottom: 0.6rem; line-height: 1.8;
+  }
+
+  .zikir-latin { font-style: italic; color: rgba(255,255,255,0.55); font-size: 0.8rem; margin-bottom: 0.4rem; }
+  .zikir-arti { color: rgba(255,255,255,0.8); font-size: 0.85rem; margin-bottom: 0.75rem; }
+  .zikir-kali {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .zikir-badge {
+    background: rgba(201,162,39,0.2); color: var(--emas);
+    font-size: 0.72rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 8px;
+  }
+  .zikir-play {
+    width: 32px; height: 32px; border-radius: 50%; background: var(--emas);
+    border: none; color: var(--hitam); font-size: 0.75rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .zikir-play:hover { background: var(--emas-terang); transform: scale(1.1); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--hijau-gelap); color: rgba(255,255,255,0.6);
+    padding: 2rem; text-align: center; font-size: 0.82rem;
+  }
+
+  footer .logo { font-family: 'Amiri', serif; color: var(--emas); font-size: 1.2rem; margin-bottom: 0.5rem; }
+  footer a { color: var(--emas-terang); text-decoration: none; }
+
+  /* ===== ORNAMEN GEOMETRI ISLAMI ===== */
+  .geo-bg {
+    position: absolute; pointer-events: none; opacity: 0.05;
+  }
+
+  /* ===== SECTION DIVIDER ===== */
+  .divider {
+    text-align: center; padding: 1.5rem;
+    font-size: 1.5rem; color: var(--emas); opacity: 0.4;
+    user-select: none;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .layer-cards { grid-template-columns: repeat(2, 1fr); }
+    .shalat-waktu { grid-template-columns: repeat(2, 1fr); }
+    .hero-bottom { gap: 1.5rem; }
+  }
+
+  /* Pulse animation tasbih */
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 40px rgba(201,162,39,0.2), inset 0 0 30px rgba(0,0,0,0.2), 0 0 0 0 rgba(201,162,39,0.4); }
+    70% { box-shadow: 0 0 40px rgba(201,162,39,0.2), inset 0 0 30px rgba(0,0,0,0.2), 0 0 0 20px rgba(201,162,39,0); }
+    100% { box-shadow: 0 0 40px rgba(201,162,39,0.2), inset 0 0 30px rgba(0,0,0,0.2), 0 0 0 0 rgba(201,162,39,0); }
+  }
+
+  .tasbih-counter.tapped { animation: pulse-ring 0.5s ease-out; }
+
+  /* Smooth layer scroll */
+  section { scroll-margin-top: 64px; }
+
+  /* Active nav indicator */
+  .nav-links a { position: relative; }
+</style>
+</head>
+<body>
+
+<!-- NAVIGASI -->
+<nav>
+  <a href="#layer-1" class="nav-logo" onclick="setActive(this)">
+    ☽ Nur Ilmu
+    <span>Media Pembelajaran Islam</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#layer-1" onclick="setActive(this); setProgress(1)" class="active">🏠 Beranda</a></li>
+    <li><a href="#layer-2" onclick="setActive(this); setProgress(2)">🕌 Shalat</a></li>
+    <li><a href="#layer-3" onclick="setActive(this); setProgress(3)">📖 Al-Qur'an</a></li>
+    <li><a href="#layer-4" onclick="setActive(this); setProgress(4)">🤲 Doa Harian</a></li>
+    <li><a href="#layer-5" onclick="setActive(this); setProgress(5)">📿 Zikir & Wirid</a></li>
+  </ul>
+</nav>
+<div class="nav-progress"><div class="nav-progress-bar" id="progressBar"></div></div>
+
+<!-- ══════════════════════════════════════ -->
+<!--            LAYER 1: BERANDA           -->
+<!-- ══════════════════════════════════════ -->
+<section id="layer-1">
+  <!-- Ornamen geometri latar -->
+  <svg class="hero-ornament" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="300" cy="300" r="280" stroke="#C9A227" stroke-width="1" fill="none"/>
+    <circle cx="300" cy="300" r="220" stroke="#C9A227" stroke-width="0.5" fill="none"/>
+    <circle cx="300" cy="300" r="160" stroke="#C9A227" stroke-width="1" fill="none"/>
+    <!-- Star of 8 -->
+    <polygon points="300,40 340,140 450,100 380,200 480,240 370,260 400,370 300,300 200,370 230,260 120,240 220,200 150,100 260,140" stroke="#C9A227" stroke-width="1" fill="rgba(201,162,39,0.05)"/>
+    <!-- Inner star -->
+    <polygon points="300,120 322,190 396,168 350,224 396,280 322,258 300,328 278,258 204,280 250,224 204,168 278,190" stroke="#C9A227" stroke-width="0.8" fill="none"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="basmallah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+    <h1 class="hero-title">Media Pembelajaran<br>Ibadah Harian Muslim</h1>
+    <p class="hero-subtitle">
+      Platform belajar ibadah harian yang lengkap — dari tata cara shalat, bacaan Al-Qur'an, 
+      doa-doa harian, hingga zikir dan wirid. Belajar dengan mudah, kapan saja, di mana saja.
+    </p>
+    <div class="hero-cta">
+      <a href="#layer-2" class="btn-primary" onclick="setProgress(2)">✦ Mulai Belajar</a>
+      <a href="#layer-5" class="btn-outline" onclick="setProgress(5)">📿 Zikir Sekarang</a>
+    </div>
+
+    <!-- 5 Layer Cards -->
+    <div class="layer-cards">
+      <a href="#layer-2" class="layer-card" onclick="setProgress(2)">
+        <span class="num">Layer 02</span>
+        <span class="icon">🕌</span>
+        <span class="label">Panduan Shalat</span>
+      </a>
+      <a href="#layer-3" class="layer-card" onclick="setProgress(3)">
+        <span class="num">Layer 03</span>
+        <span class="icon">📖</span>
+        <span class="label">Al-Qur'an</span>
+      </a>
+      <a href="#layer-4" class="layer-card" onclick="setProgress(4)">
+        <span class="num">Layer 04</span>
+        <span class="icon">🤲</span>
+        <span class="label">Doa Harian</span>
+      </a>
+      <a href="#layer-5" class="layer-card" onclick="setProgress(5)">
+        <span class="num">Layer 05</span>
+        <span class="icon">📿</span>
+        <span class="label">Zikir & Wirid</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="stat-item"><div class="num">5</div><div class="lbl">Materi Utama</div></div>
+    <div class="stat-item"><div class="num">17</div><div class="lbl">Rakaat/Hari</div></div>
+    <div class="stat-item"><div class="num">99</div><div class="lbl">Asmaul Husna</div></div>
+    <div class="stat-item"><div class="num">∞</div><div class="lbl">Pahala Berlipat</div></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<!--          LAYER 2: SHALAT             -->
+<!-- ══════════════════════════════════════ -->
+<section id="layer-2">
+  <div class="layer-header">
+    <div class="layer-eyebrow">⬡ Layer 02</div>
+    <h2 class="layer-title">
+      <span class="arabic">الصَّلَاة</span>
+      Panduan Lengkap Shalat
+    </h2>
+    <p class="layer-desc">Pelajari tata cara shalat 5 waktu dengan benar — mulai dari niat, gerakan, hingga bacaan doa.</p>
+  </div>
+
+  <!-- Waktu Shalat -->
+  <div class="shalat-waktu">
+    <div class="waktu-card">
+      <div class="waktu-arab">الفجر</div>
+      <div class="waktu-nama">Subuh</div>
+      <div class="waktu-rakaat">2 Rakaat Fardhu</div>
+      <div class="waktu-jam">⏰ 04:35 – 05:55</div>
+    </div>
+    <div class="waktu-card">
+      <div class="waktu-arab">الظهر</div>
+      <div class="waktu-nama">Dzuhur</div>
+      <div class="waktu-rakaat">4 Rakaat Fardhu</div>
+      <div class="waktu-jam">⏰ 11:55 – 15:10</div>
+    </div>
+    <div class="waktu-card">
+      <div class="waktu-arab">العصر</div>
+      <div class="waktu-nama">Ashar</div>
+      <div class="waktu-rakaat">4 Rakaat Fardhu</div>
+      <div class="waktu-jam">⏰ 15:10 – 17:45</div>
+    </div>
+    <div class="waktu-card">
+      <div class="waktu-arab">المغرب</div>
+      <div class="waktu-nama">Maghrib</div>
+      <div class="waktu-rakaat">3 Rakaat Fardhu</div>
+      <div class="waktu-jam">⏰ 17:45 – 19:00</div>
+    </div>
+    <div class="waktu-card">
+      <div class="waktu-arab">العشاء</div>
+      <div class="waktu-nama">Isya</div>
+      <div class="waktu-rakaat">4 Rakaat Fardhu</div>
+      <div class="waktu-jam">⏰ 19:00 – 04:35</div>
+    </div>
+  </div>
+
+  <!-- Accordion Tata Cara Shalat -->
+  <div class="shalat-accordion">
+    <div class="accordion-item open" onclick="toggleAccordion(this)">
+      <div class="accordion-header">
+        <div><div class="title">🕊️ Niat Shalat</div><div class="step">Rukun pertama — niat dalam hati</div></div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="accordion-body"><div class="accordion-inner">
+        <div class="niat-box">
+          <div class="niat-arab">أُصَلِّي فَرْضَ الصُّبْحِ رَكْعَتَيْنِ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلَّهِ تَعَالَى</div>
+          <div class="niat-latin">Ushallî fardha shubhi rak'ataini mustaqbilal qiblati adâ'an lillâhi ta'âlâ</div>
+          <div class="niat-arti"><strong>Artinya:</strong> "Aku niat shalat fardhu subuh dua rakaat, menghadap kiblat, karena Allah Ta'ala."</div>
+        </div>
+        <p style="font-size:0.85rem; color: var(--abu); line-height:1.7;">Niat diucapkan dalam hati bersamaan dengan takbiratul ihram. Niat adalah syarat sah shalat yang tidak boleh ditinggalkan.</p>
+      </div></div>
+    </div>
+
+    <div class="accordion-item" onclick="toggleAccordion(this)">
+      <div class="accordion-header">
+        <div><div class="title">✋ Takbiratul Ihram</div><div class="step">Gerakan pembuka shalat</div></div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="accordion-body"><div class="accordion-inner">
+        <div class="niat-box">
+          <div class="niat-arab">اللَّهُ أَكْبَرُ</div>
+          <div class="niat-latin">Allâhu Akbar</div>
+          <div class="niat-arti"><strong>Artinya:</strong> "Allah Maha Besar"</div>
+        </div>
+        <ul class="gerakan-list">
+          <li><span class="gerakan-num">1</span>Berdiri tegak menghadap kiblat dengan sempurna</li>
+          <li><span class="gerakan-num">2</span>Angkat kedua tangan sejajar bahu, jari-jari rapat menghadap kiblat</li>
+          <li><span class="gerakan-num">3</span>Ucapkan "Allahu Akbar" dengan khusyu'</li>
+          <li><span class="gerakan-num">4</span>Letakkan tangan kanan di atas tangan kiri di dada</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="accordion-item" onclick="toggleAccordion(this)">
+      <div class="accordion-header">
+        <div><div class="title">📿 Bacaan Ruku' & Sujud</div><div class="step">Bacaan tasbih dan doa</div></div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="accordion-body"><div class="accordion-inner">
+        <div class="niat-box" style="margin-bottom:0.75rem;">
+          <div class="niat-arab">سُبْحَانَ رَبِّيَ الْعَظِيمِ وَبِحَمْدِهِ</div>
+          <div class="niat-latin">Subhana Rabbiyal 'Adzimi wa bihamdih</div>
+          <div class="niat-arti">Saat <strong>Ruku'</strong> — Maha Suci Tuhanku Yang Maha Agung, dan aku memuji-Nya (3x)</div>
+        </div>
+        <div class="niat-box">
+          <div class="niat-arab">سُبْحَانَ رَبِّيَ الْأَعْلَى وَبِحَمْدِهِ</div>
+          <div class="niat-latin">Subhana Rabbiyal A'la wa bihamdih</div>
+          <div class="niat-arti">Saat <strong>Sujud</strong> — Maha Suci Tuhanku Yang Maha Tinggi, dan aku memuji-Nya (3x)</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="accordion-item" onclick="toggleAccordion(this)">
+      <div class="accordion-header">
+        <div><div class="title">🌟 Bacaan Tasyahud & Salam</div><div class="step">Penutup shalat</div></div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="accordion-body"><div class="accordion-inner">
+        <div class="niat-box">
+          <div class="niat-arab" style="font-size:1.1rem;">التَّحِيَّاتُ الْمُبَارَكَاتُ الصَّلَوَاتُ الطَّيِّبَاتُ لِلَّهِ...</div>
+          <div class="niat-latin">At-tahiyyaatul mubaarakaatush shalawaatuth thayyibatu lillah...</div>
+          <div class="niat-arti">Tasyahud akhir dibaca saat duduk di rakaat terakhir sebelum salam</div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<!--          LAYER 3: AL-QUR'AN          -->
+<!-- ══════════════════════════════════════ -->
+<section id="layer-3">
+  <div class="quran-container">
+    <div class="layer-header">
+      <div class="layer-eyebrow">⬡ Layer 03</div>
+      <h2 class="layer-title">
+        <span class="arabic">الْقُرْآن الْكَرِيم</span>
+        Belajar Al-Qur'an
+      </h2>
+      <p class="layer-desc">Pelajari surah-surah pilihan beserta terjemahan dan panduan membaca dengan tajwid yang benar.</p>
+    </div>
+
+    <!-- Surah Pendek Pilihan -->
+    <div class="surah-grid">
+      <div class="surah-card">
+        <div class="surah-top">
+          <div class="surah-num">1</div>
+          <div class="surah-arab">الْفَاتِحَة</div>
+        </div>
+        <div class="surah-nama">Surah Al-Fatihah</div>
+        <div class="surah-arti">Pembukaan</div>
+        <div class="surah-info">
+          <span class="surah-tag">7 Ayat</span>
+          <span class="surah-tag">Makkiyah</span>
+          <span class="surah-tag">Rukun Shalat</span>
+        </div>
+      </div>
+      <div class="surah-card">
+        <div class="surah-top">
+          <div class="surah-num">112</div>
+          <div class="surah-arab">الإِخْلَاص</div>
+        </div>
+        <div class="surah-nama">Surah Al-Ikhlas</div>
+        <div class="surah-arti">Keesaan Allah</div>
+        <div class="surah-info">
+          <span class="surah-tag">4 Ayat</span>
+          <span class="surah-tag">Makkiyah</span>
+          <span class="surah-tag">1/3 Qur'an</span>
+        </div>
+      </div>
+      <div class="surah-card">
+        <div class="surah-top">
+          <div class="surah-num">113</div>
+          <div class="surah-arab">الفَلَق</div>
+        </div>
+        <div class="surah-nama">Surah Al-Falaq</div>
+        <div class="surah-arti">Waktu Subuh</div>
+        <div class="surah-info">
+          <span class="surah-tag">5 Ayat</span>
+          <span class="surah-tag">Makkiyah</span>
+          <span class="surah-tag">Perlindungan</span>
+        </div>
+      </div>
+      <div class="surah-card">
+        <div class="surah-top">
+          <div class="surah-num">114</div>
+          <div class="surah-arab">النَّاس</div>
+        </div>
+        <div class="surah-nama">Surah An-Nas</div>
+        <div class="surah-arti">Manusia</div>
+        <div class="surah-info">
+          <span class="surah-tag">6 Ayat</span>
+          <span class="surah-tag">Makkiyah</span>
+          <span class="surah-tag">Perlindungan</span>
+        </div>
+      </div>
+      <div class="surah-card">
+        <div class="surah-top">
+          <div class="surah-num">2</div>
+          <div class="surah-arab">الْبَقَرَة</div>
+        </div>
+        <div class="surah-nama">Ayat Kursi (2:255)</div>
+        <div class="surah-arti">Al-Baqarah</div>
+        <div class="surah-info">
+          <span class="surah-tag">1 Ayat</span>
+          <span class="surah-tag">Madaniyah</span>
+          <span class="surah-tag">Sayyidul Ayat</span>
+        </div>
+      </div>
+      <div class="surah-card">
+        <div class="surah-top">
+          <div class="surah-num">36</div>
+          <div class="surah-arab">يس</div>
+        </div>
+        <div class="surah-nama">Surah Yasin</div>
+        <div class="surah-arti">Huruf Hijaiyah</div>
+        <div class="surah-info">
+          <span class="surah-tag">83 Ayat</span>
+          <span class="surah-tag">Makkiyah</span>
+          <span class="surah-tag">Jantung Qur'an</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Player Al-Qur'an -->
+    <div class="quran-player">
+      <div style="text-align:center; margin-bottom:0.5rem;">
+        <span style="font-size:0.7rem; color:var(--emas); letter-spacing:0.1em; text-transform:uppercase; opacity:0.8;">
+          ◈ Surah Al-Fatihah — Ayat 1
+        </span>
+      </div>
+      <div class="player-ayat">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+      <div class="player-terjemah">"Dengan nama Allah Yang Maha Pengasih, Maha Penyayang"</div>
+      <div class="player-controls">
+        <button class="player-btn" onclick="prevAyat()">⏮</button>
+        <button class="player-btn" onclick="prevAyat()">⏪</button>
+        <button class="player-btn main" id="playBtn" onclick="togglePlay()">▶</button>
+        <button class="player-btn" onclick="nextAyat()">⏩</button>
+        <button class="player-btn" onclick="nextAyat()">⏭</button>
+      </div>
+      <div class="player-progress">
+        <div class="progress-bar-bg" onclick="seekProgress(event)">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-time">
+          <span id="currentTime">0:00</span>
+          <span>🔊 Murottal Muammar</span>
+          <span>0:12</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<!--         LAYER 4: DOA HARIAN          -->
+<!-- ══════════════════════════════════════ -->
+<section id="layer-4">
+  <div class="doa-container">
+    <div class="layer-header">
+      <div class="layer-eyebrow">⬡ Layer 04</div>
+      <h2 class="layer-title">
+        <span class="arabic">الدُّعَاء</span>
+        Kumpulan Doa Harian
+      </h2>
+      <p class="layer-desc">Doa-doa pilihan dari Al-Qur'an dan Hadits Shahih untuk diamalkan setiap hari.</p>
+    </div>
+
+    <div class="doa-kategori">
+      <button class="kategori-btn active" onclick="filterDoa(this)">🌟 Semua</button>
+      <button class="kategori-btn" onclick="filterDoa(this)">🌅 Pagi</button>
+      <button class="kategori-btn" onclick="filterDoa(this)">🌙 Malam</button>
+      <button class="kategori-btn" onclick="filterDoa(this)">🍽️ Makan</button>
+      <button class="kategori-btn" onclick="filterDoa(this)">🚪 Keluar Rumah</button>
+      <button class="kategori-btn" onclick="filterDoa(this)">😴 Tidur</button>
+    </div>
+
+    <div class="doa-grid">
+      <div class="doa-card">
+        <div class="doa-label">🌅 Doa Bangun Tidur</div>
+        <div class="doa-arab">الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ</div>
+        <div class="doa-latin">Alhamdulillahilladzi ahyaanaa ba'da maa amaatanaa wa ilaihin nusyuur</div>
+        <div class="doa-arti">Segala puji bagi Allah yang telah menghidupkan kami setelah mematikan kami, dan kepada-Nya lah kami dibangkitkan.</div>
+        <div class="doa-footer">
+          <span class="doa-source">HR. Bukhari</span>
+          <button class="doa-fav" onclick="toggleFav(this)">🤍</button>
+        </div>
+      </div>
+
+      <div class="doa-card">
+        <div class="doa-label">🍽️ Doa Sebelum Makan</div>
+        <div class="doa-arab">بِسْمِ اللَّهِ وَبَرَكَةِ اللَّهِ</div>
+        <div class="doa-latin">Bismillahi wa barakatillah</div>
+        <div class="doa-arti">Dengan menyebut nama Allah dan keberkahan dari Allah.</div>
+        <div class="doa-footer">
+          <span class="doa-source">HR. Abu Dawud</span>
+          <button class="doa-fav" onclick="toggleFav(this)">🤍</button>
+        </div>
+      </div>
+
+      <div class="doa-card">
+        <div class="doa-label">🍽️ Doa Sesudah Makan</div>
+        <div class="doa-arab">الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ</div>
+        <div class="doa-latin">Alhamdulillahilladzi ath'amani hadza wa razaqanihi min ghairi hawlin minni wa laa quwwah</div>
+        <div class="doa-arti">Segala puji bagi Allah yang telah memberi makanan ini dan memberikan rizki kepadaku tanpa daya dan kekuatan dariku.</div>
+        <div class="doa-footer">
+          <span class="doa-source">HR. Tirmidzi</span>
+          <button class="doa-fav" onclick="toggleFav(this)">🤍</button>
+        </div>
+      </div>
+
+      <div class="doa-card">
+        <div class="doa-label">🚪 Doa Keluar Rumah</div>
+        <div class="doa-arab">بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ</div>
+        <div class="doa-latin">Bismillahi tawakkaltu 'alallahi, laa hawla wa laa quwwata illaa billah</div>
+        <div class="doa-arti">Dengan nama Allah, aku bertawakkal kepada Allah. Tidak ada daya dan kekuatan kecuali dengan pertolongan Allah.</div>
+        <div class="doa-footer">
+          <span class="doa-source">HR. Abu Dawud</span>
+          <button class="doa-fav" onclick="toggleFav(this)">🤍</button>
+        </div>
+      </div>
+
+      <div class="doa-card">
+        <div class="doa-label">😴 Doa Sebelum Tidur</div>
+        <div class="doa-arab">بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا</div>
+        <div class="doa-latin">Bismika Allahumma amuutu wa ahyaa</div>
+        <div class="doa-arti">Dengan nama-Mu ya Allah, aku mati dan aku hidup.</div>
+        <div class="doa-footer">
+          <span class="doa-source">HR. Bukhari</span>
+          <button class="doa-fav" onclick="toggleFav(this)">❤️</button>
+        </div>
+      </div>
+
+      <div class="doa-card">
+        <div class="doa-label">🚗 Doa Naik Kendaraan</div>
+        <div class="doa-arab">سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ</div>
+        <div class="doa-latin">Subhanalladzi sakhkhara lanaa hadza wa maa kunnaa lahu muqriniin</div>
+        <div class="doa-arti">Mahasuci Allah yang telah menundukkan ini bagi kami, padahal kami sebelumnya tidak mampu menguasainya.</div>
+        <div class="doa-footer">
+          <span class="doa-source">QS. Az-Zukhruf: 13</span>
+          <button class="doa-fav" onclick="toggleFav(this)">🤍</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<!--        LAYER 5: ZIKIR & WIRID        -->
+<!-- ══════════════════════════════════════ -->
+<section id="layer-5">
+  <!-- Ornamen latar belakang -->
+  <svg class="geo-bg" style="top:-100px; right:-100px; width:500px; height:500px;" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="250" cy="250" r="240" stroke="#C9A227" stroke-width="0.8" fill="none"/>
+    <circle cx="250" cy="250" r="180" stroke="#C9A227" stroke-width="0.5" fill="none"/>
+    <circle cx="250" cy="250" r="120" stroke="#C9A227" stroke-width="1" fill="none"/>
+    <polygon points="250,30 285,140 400,105 330,200 430,240 310,255 345,370 250,295 155,370 190,255 70,240 170,200 100,105 215,140" stroke="#C9A227" stroke-width="0.8" fill="none"/>
+  </svg>
+
+  <div class="zikir-container">
+    <div class="layer-header">
+      <div class="layer-eyebrow">⬡ Layer 05</div>
+      <h2 class="layer-title">
+        <span class="arabic">الذِّكْر وَالوِرْد</span>
+        Zikir & Wirid Harian
+      </h2>
+      <p class="layer-desc">Perbanyak mengingat Allah dengan zikir dan wirid. Gunakan tasbih digital untuk menghitung.</p>
+    </div>
+
+    <!-- Tasbih Digital -->
+    <div class="tasbih-display">
+      <div class="tasbih-counter" id="tasbihCounter" onclick="hitungTasbih()">
+        <div class="tasbih-count" id="tasbihCount">0</div>
+        <div class="tasbih-label">KETUK UNTUK ZIKIR</div>
+      </div>
+      <div class="tasbih-controls">
+        <span class="tasbih-target" id="tasbihTarget">Target: 33x — سُبْحَانَ اللَّه</span>
+        <button class="tasbih-reset" onclick="resetTasbih()">↺ Reset</button>
+      </div>
+      <div style="margin-top:0.75rem; display:flex; gap:0.5rem; flex-wrap:wrap; justify-content:center;">
+        <button onclick="setZikirTarget(33,'سُبْحَانَ اللَّه')" style="padding:0.35rem 0.9rem; border-radius:16px; border:1px solid rgba(201,162,39,0.3); background:rgba(201,162,39,0.1); color:var(--emas); font-size:0.78rem; cursor:pointer;">Subhanallah 33x</button>
+        <button onclick="setZikirTarget(33,'الْحَمْدُ لِلَّه')" style="padding:0.35rem 0.9rem; border-radius:16px; border:1px solid rgba(201,162,39,0.3); background:rgba(201,162,39,0.1); color:var(--emas); font-size:0.78rem; cursor:pointer;">Alhamdulillah 33x</button>
+        <button onclick="setZikirTarget(34,'اللَّهُ أَكْبَر')" style="padding:0.35rem 0.9rem; border-radius:16px; border:1px solid rgba(201,162,39,0.3); background:rgba(201,162,39,0.1); color:var(--emas); font-size:0.78rem; cursor:pointer;">Allahu Akbar 34x</button>
+        <button onclick="setZikirTarget(100,'لَا إِلَهَ إِلَّا اللَّه')" style="padding:0.35rem 0.9rem; border-radius:16px; border:1px solid rgba(201,162,39,0.3); background:rgba(201,162,39,0.1); color:var(--emas); font-size:0.78rem; cursor:pointer;">La Ilaha Illallah 100x</button>
+      </div>
+    </div>
+
+    <!-- Zikir Cards -->
+    <div class="zikir-grid">
+      <div class="zikir-card">
+        <div class="zikir-arab">سُبْحَانَ اللَّهِ</div>
+        <div class="zikir-latin">Subhanallah</div>
+        <div class="zikir-arti">Maha Suci Allah</div>
+        <div class="zikir-kali">
+          <span class="zikir-badge">33x setelah shalat</span>
+          <button class="zikir-play" onclick="startCount(33,'Subhanallah')">▶</button>
+        </div>
+      </div>
+
+      <div class="zikir-card">
+        <div class="zikir-arab">الْحَمْدُ لِلَّهِ</div>
+        <div class="zikir-latin">Alhamdulillah</div>
+        <div class="zikir-arti">Segala Puji Bagi Allah</div>
+        <div class="zikir-kali">
+          <span class="zikir-badge">33x setelah shalat</span>
+          <button class="zikir-play" onclick="startCount(33,'Alhamdulillah')">▶</button>
+        </div>
+      </div>
+
+      <div class="zikir-card">
+        <div class="zikir-arab">اللَّهُ أَكْبَرُ</div>
+        <div class="zikir-latin">Allahu Akbar</div>
+        <div class="zikir-arti">Allah Maha Besar</div>
+        <div class="zikir-kali">
+          <span class="zikir-badge">34x setelah shalat</span>
+          <button class="zikir-play" onclick="startCount(34,'Allahu Akbar')">▶</button>
+        </div>
+      </div>
+
+      <div class="zikir-card">
+        <div class="zikir-arab">لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ</div>
+        <div class="zikir-latin">Laa ilaaha illallah wahdahu laa syariika lah</div>
+        <div class="zikir-arti">Tiada Tuhan selain Allah satu-satunya, tiada sekutu bagi-Nya</div>
+        <div class="zikir-kali">
+          <span class="zikir-badge">10x pagi & petang</span>
+          <button class="zikir-play" onclick="startCount(10,'La Ilaha Illallah')">▶</button>
+        </div>
+      </div>
+
+      <div class="zikir-card">
+        <div class="zikir-arab">أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ</div>
+        <div class="zikir-latin">Astaghfirullahal 'adzim</div>
+        <div class="zikir-arti">Aku mohon ampun kepada Allah Yang Maha Agung</div>
+        <div class="zikir-kali">
+          <span class="zikir-badge">100x per hari</span>
+          <button class="zikir-play" onclick="startCount(100,'Istighfar')">▶</button>
+        </div>
+      </div>
+
+      <div class="zikir-card">
+        <div class="zikir-arab">لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ</div>
+        <div class="zikir-latin">Laa hawla wa laa quwwata illaa billaah</div>
+        <div class="zikir-arti">Tiada daya dan tiada kekuatan kecuali dengan pertolongan Allah</div>
+        <div class="zikir-kali">
+          <span class="zikir-badge">Sering dibaca</span>
+          <button class="zikir-play" onclick="startCount(33,'Hauqalah')">▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">☽ Nur Ilmu</div>
+  <p>Media Pembelajaran Ibadah Harian Muslim</p>
+  <p style="margin-top:0.5rem;">
+    وَمَنْ يَتَّقِ اللَّهَ يَجْعَلْ لَهُ مَخْرَجًا — <em>"Barangsiapa bertakwa kepada Allah, niscaya Dia akan membukakan jalan keluar baginya"</em>
+    <a href="#">(QS. At-Thalaq: 2)</a>
+  </p>
+  <p style="margin-top:1rem; opacity:0.4; font-size:0.75rem;">© 2025 Nur Ilmu — Semua konten bersumber dari Al-Qur'an dan Hadits Shahih</p>
+  <div style="margin-top:1.25rem; padding-top:1.25rem; border-top:1px solid rgba(255,255,255,0.08); display:inline-flex; align-items:center; gap:0.75rem; flex-wrap:wrap; justify-content:center;">
+    <span style="color:rgba(255,255,255,0.35); font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase;">Dibuat oleh</span>
+    <span style="font-family:'Amiri',serif; font-size:1.05rem; color:var(--emas); font-weight:700; letter-spacing:0.03em;">Farhan Zaky</span>
+    <span style="width:4px; height:4px; border-radius:50%; background:var(--emas); opacity:0.5; display:inline-block;"></span>
+    <span style="font-size:0.8rem; color:rgba(255,255,255,0.5); font-weight:500; letter-spacing:0.08em;">I K2525074</span>
+  </div>
+</footer>
+
+<script>
+  // ===== PROGRESS BAR & NAV =====
+  let currentLayer = 1;
+
+  function setProgress(layer) {
+    currentLayer = layer;
+    document.getElementById('progressBar').style.width = (layer * 20) + '%';
+  }
+
+  function setActive(el) {
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // Observer untuk update nav saat scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        const layer = parseInt(id.split('-')[1]);
+        setProgress(layer);
+        navLinks.forEach(a => {
+          a.classList.remove('active');
+          if (a.getAttribute('href') === '#' + id) a.classList.add('active');
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+
+  sections.forEach(s => observer.observe(s));
+
+  // ===== ACCORDION =====
+  function toggleAccordion(item) {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // ===== QURAN PLAYER =====
+  let isPlaying = false;
+  let playProgress = 35;
+  let playInterval = null;
+
+  const ayatData = [
+    { arab: 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ', terjemah: '"Dengan nama Allah Yang Maha Pengasih, Maha Penyayang"', ayat: 'Al-Fatihah: 1' },
+    { arab: 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ', terjemah: '"Segala puji bagi Allah, Tuhan seluruh alam"', ayat: 'Al-Fatihah: 2' },
+    { arab: 'الرَّحْمَنِ الرَّحِيمِ', terjemah: '"Yang Maha Pengasih, Maha Penyayang"', ayat: 'Al-Fatihah: 3' },
+    { arab: 'مَالِكِ يَوْمِ الدِّينِ', terjemah: '"Pemilik hari pembalasan"', ayat: 'Al-Fatihah: 4' },
+    { arab: 'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ', terjemah: '"Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami mohon pertolongan"', ayat: 'Al-Fatihah: 5' },
+    { arab: 'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ', terjemah: '"Tunjukilah kami jalan yang lurus"', ayat: 'Al-Fatihah: 6' },
+    { arab: 'صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ', terjemah: '"(yaitu) jalan orang-orang yang telah Engkau beri nikmat, bukan jalan mereka yang dimurkai dan bukan pula jalan mereka yang sesat"', ayat: 'Al-Fatihah: 7' },
+  ];
+
+  let currentAyat = 0;
+
+  function updatePlayer() {
+    const a = ayatData[currentAyat];
+    document.querySelector('.player-ayat').textContent = a.arab;
+    document.querySelector('.player-terjemah').textContent = a.terjemah;
+    document.querySelector('.progress-time span:first-child').closest('.progress-time').children[1].textContent = '🔊 ' + a.ayat;
+    playProgress = 0;
+    document.getElementById('progressFill').style.width = '0%';
+    document.getElementById('currentTime').textContent = '0:00';
+  }
+
+  function togglePlay() {
+    isPlaying = !isPlaying;
+    document.getElementById('playBtn').textContent = isPlaying ? '⏸' : '▶';
+    if (isPlaying) {
+      playInterval = setInterval(() => {
+        playProgress = Math.min(playProgress + 0.5, 100);
+        document.getElementById('progressFill').style.width = playProgress + '%';
+        const sec = Math.floor(playProgress * 0.12);
+        document.getElementById('currentTime').textContent = '0:' + String(sec).padStart(2,'0');
+        if (playProgress >= 100) { clearInterval(playInterval); isPlaying = false; document.getElementById('playBtn').textContent = '▶'; }
+      }, 100);
+    } else {
+      clearInterval(playInterval);
+    }
+  }
+
+  function nextAyat() {
+    currentAyat = (currentAyat + 1) % ayatData.length;
+    updatePlayer();
+    if (isPlaying) { clearInterval(playInterval); isPlaying = false; document.getElementById('playBtn').textContent = '▶'; }
+  }
+
+  function prevAyat() {
+    currentAyat = (currentAyat - 1 + ayatData.length) % ayatData.length;
+    updatePlayer();
+  }
+
+  function seekProgress(e) {
+    const rect = e.currentTarget.getBoundingClientRect();
+    playProgress = ((e.clientX - rect.left) / rect.width) * 100;
+    document.getElementById('progressFill').style.width = playProgress + '%';
+  }
+
+  // ===== DOA FILTER =====
+  function filterDoa(btn) {
+    document.querySelectorAll('.kategori-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function toggleFav(btn) {
+    btn.textContent = btn.textContent === '🤍' ? '❤️' : '🤍';
+  }
+
+  // ===== TASBIH =====
+  let tasbihCount = 0;
+  let tasbihMax = 33;
+  let zikirLabel = 'سُبْحَانَ اللَّه';
+
+  function hitungTasbih() {
+    if (tasbihCount < tasbihMax) {
+      tasbihCount++;
+      document.getElementById('tasbihCount').textContent = tasbihCount;
+      const counter = document.getElementById('tasbihCounter');
+      counter.classList.remove('tapped');
+      void counter.offsetWidth;
+      counter.classList.add('tapped');
+      if (tasbihCount === tasbihMax) {
+        setTimeout(() => {
+          document.getElementById('tasbihCount').textContent = '✓';
+          document.getElementById('tasbihTarget').textContent = '🌟 Sempurna! ' + tasbihMax + 'x — ' + zikirLabel;
+        }, 200);
+      }
+    }
+  }
+
+  function resetTasbih() {
+    tasbihCount = 0;
+    document.getElementById('tasbihCount').textContent = '0';
+    document.getElementById('tasbihTarget').textContent = 'Target: ' + tasbihMax + 'x — ' + zikirLabel;
+  }
+
+  function setZikirTarget(max, label) {
+    tasbihMax = max;
+    zikirLabel = label;
+    tasbihCount = 0;
+    document.getElementById('tasbihCount').textContent = '0';
+    document.getElementById('tasbihTarget').textContent = 'Target: ' + max + 'x — ' + label;
+  }
+
+  function startCount(max, name) {
+    setZikirTarget(max, name);
+    document.getElementById('layer-5').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => document.getElementById('tasbihCounter').focus(), 500);
+  }
+</script>
+</body>
+</html>
